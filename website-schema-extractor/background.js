@@ -142,9 +142,17 @@ async function scanAndFinish(tabId, url) {
   } finally {
     finishingTabs.delete(tabId);
   }
-  await next();
+  scheduleNext();
 }
-
+function scheduleNext() {
+  setTimeout(() => {
+    if (advancing) {
+      scheduleNext();
+      return;
+    }
+    next().catch(error => console.error("Failed to continue audit queue:", error));
+  }, 0);
+}
 async function stop() {
   const {auditState} = await chrome.storage.local.get("auditState");
   if (!auditState) return;
