@@ -11,7 +11,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "START") {
       const urls = [...new Set((msg.urls || []).map(x => String(x).trim()).filter(Boolean))];
       await chrome.storage.local.set({auditState:{urls,index:0,status:"running",tabId:null,currentUrl:null,runId:Date.now()},auditResults:[]});
-      scheduleNext();
+      await next();
     } else if (msg.type === "RESUME") await recover(true);
     else if (msg.type === "STOP") await stop();
     else if (msg.type === "EXPORT") await exportCsv();
