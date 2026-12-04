@@ -65,8 +65,10 @@ async function next() {
     }
     latest.tabId = tab.id;
     await chrome.storage.local.set({auditState:latest});
-    if (tab.status === "complete") await scanAndFinish(tab.id, tab.url || url);
-  } finally {
+const currentTab = await chrome.tabs.get(tab.id);
+if (currentTab.status === "complete") {
+  await scanAndFinish(tab.id, currentTab.url || url);
+}  } finally {
     advancing = false;
   }
 }
