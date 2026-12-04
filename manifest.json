@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Website Schema & SEO Tag Auditor",
+  "version": "3.0.1",
+  "description": "Audits URLs for JSON-LD schemas, Open Graph tags and canonical tags, then exports exact tag code snippets to CSV.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
