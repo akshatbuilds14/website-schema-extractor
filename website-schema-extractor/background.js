@@ -142,7 +142,7 @@ async function scanAndFinish(tabId, url) {
   } finally {
     finishingTabs.delete(tabId);
   }
-  await next();
+  scheduleNext();
 }
 function scheduleNext() {
   setTimeout(() => {
