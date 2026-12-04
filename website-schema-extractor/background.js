@@ -86,7 +86,7 @@ async function scanAndFinish(tabId, url) {
         func:() => {
           const cols = ["Website schema","Breadcrumb schema","LocalBusiness schema","Organization schema","FAQPage schema","Open Graph tags","Canonical tag"];
           const local = ["LocalBusiness","AnimalShelter","AutomotiveBusiness","ChildCare","Dentist","DryCleaningOrLaundry","EmergencyService","EmploymentAgency","EntertainmentBusiness","FinancialService","FoodEstablishment","GovernmentOffice","HealthAndBeautyBusiness","HomeAndConstructionBusiness","InternetCafe","LegalService","Library","LodgingBusiness","MedicalBusiness","ProfessionalService","RealEstateAgent","Store","SportsActivityLocation","TouristInformationCenter","TravelAgency","VeterinaryCare"];
-          const org = ["Organization","Airline","Consortium","Corporation","EducationalOrganization","GovernmentOrganization","LibrarySystem","MedicalOrganization","NewsMediaOrganization","PerformingGroup","Project","SportsOrganization"];
+          const org = ["Organization","Airline","Consortium","Corporation","EducationalOrganization","GovernmentOrganization","LibrarySystem","MedicalOrganization","NewsMediaOrganization","PerformingGroup","SportsOrganization"];
           const values = Object.fromEntries(cols.map(c => [c,"NF"]));
           const matchesType = (node, types) => {
             if (!node || typeof node !== "object") return false;
