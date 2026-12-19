@@ -1,4 +1,4 @@
-INSTALL & USAGE (v3.0.1)
+INSTALL & USAGE (v3.0.2)
 1. Extract this ZIP file into a folder on your computer.
 2. Open chrome://extensions in Google Chrome.
 3. Turn on "Developer mode" in the top right corner.
