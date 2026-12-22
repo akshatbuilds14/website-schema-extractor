@@ -23,7 +23,7 @@ Installation
 3. Navigate to chrome://extensions/.
 4. Enable Developer Mode.
 5. Click Load unpacked.
-6. Select the extracted extension folder.
+6. Select the inner `website-schema-extractor` folder — the one that contains `manifest.json`. (Selecting the outer folder will show an error in Chrome.)
 
 Developer
 
